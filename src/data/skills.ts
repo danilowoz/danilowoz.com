@@ -27,10 +27,4 @@ export const groups: { title: string; skills: Skill[] }[] = [
       { name: "publish-research", description: "Drafts and scaffolds a new issue for research.danilowoz.com." },
     ],
   },
-  {
-    title: "Side projects",
-    skills: [
-      { name: "coverify-covers", description: "Design Spotify playlist covers with Coverify." },
-    ],
-  },
 ];
