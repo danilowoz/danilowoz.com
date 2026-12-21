@@ -15,7 +15,7 @@ import { groups, mostUsed } from "../data/skills";
     <main class="container grid">
       <Section title="Skills">
         <p class="color-1 intro">
-          Agent skills I've written for Claude and friends. Most used first.
+          Agent skills I use with Claude and friends, mostly my own. Most used first.
         </p>
         <ol class="skills">
           {mostUsed.map((s) => (
@@ -35,6 +35,11 @@ import { groups, mostUsed } from "../data/skills";
                 <li>
                   <h3 class="text-medium">{s.name}</h3>
                   <p class="color-1">{s.description}</p>
+                  {s.by && (
+                    <p class="color-2 text-small">
+                      By <a href={s.by.url}>{s.by.name}</a>
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
