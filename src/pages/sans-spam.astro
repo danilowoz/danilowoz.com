@@ -11,7 +11,7 @@ import "../styles/sans-spam.css";
 export const prerender = true;
 
 const description =
-  "A font that underlines typical spam phrases, and gets wider the more an email reads like spam.";
+  "A font that underlines typical spam phrases, and scores how much an email reads like spam.";
 
 const {
   groups,
@@ -252,11 +252,11 @@ const usage = `<style>
   function judge() {
     // null: under ${MIN_CHARS} characters, not running English,
     // or the font did not load.
-    const width = spamWidth(textarea.value, '"Sans Spam"');
+    const score = spamWidth(textarea.value, '"Sans Spam"');
     output.textContent =
-      width === null
+      score === null
         ? "No verdict"
-        : width > CUTOFF
+        : score > CUTOFF
           ? "Reads like spam"
           : "Not flagged";
   }
@@ -303,7 +303,7 @@ const usage = `<style>
         <p class="text-large ss-lede">
           A font that underlines typical spam phrases,
           <span class="color-2"
-            >and gets wider the more an email reads like spam.</span
+            >and scores how much an email reads like spam.</span
           >
         </p>
 
@@ -380,12 +380,12 @@ const usage = `<style>
 
           <h3 class="text-medium color-0">The score</h3>
           <p>
-            The font can also change the spacing of a text, depending on what
-            the text says. Bits of words that are common in spam push the
-            letters apart, and bits that are common in legitimate email pull
-            them together.
+            The font also scores the text, and it keeps the score in the
+            spacing. Bits of words that are common in spam push the letters
+            apart, and bits that are common in legitimate email pull them
+            together.
             <strong
-              >So the more a text reads like spam, the wider it gets.</strong
+              >So the more a text reads like spam, the more room it takes up.</strong
             >
             This part is an OpenType feature named <code>SPAM</code>, and it is
             off by default.
@@ -411,15 +411,15 @@ const usage = `<style>
             <figcaption class="text-small color-2">
               Each sentence with the feature off, then on. The dashed line marks
               where the sentence ended with it off. The first sentence gets
-              wider and the second narrower.
+              longer and the second shorter.
             </figcaption>
           </figure>
           <p>
-            The score is how much wider the text gets, in font units, each
-            1/2,048 of the font size. The page sets a hidden copy of the text in
-            one line and measures it twice, with the feature off and with it on.
-            In that copy the underlines are off, every digit is a 0, and a link,
-            an emoji or a country’s name is one symbol. Above
+            The page sets a hidden copy of the text in one line and measures
+            that line twice, with the feature off and with it on. The score is
+            how much longer the line gets, in font units, each 1/2,048 of the
+            font size. In that copy the underlines are off, every digit is a 0,
+            and a link, an emoji or a country’s name is one symbol. Above
             {number.format(model.cutoff)} the text is flagged: {
               percent.format(model.target).replace(".0", "")
             } of the marketing email kept apart to set the cutoff scores higher.
@@ -694,8 +694,8 @@ const usage = `<style>
             }
           </ul>
           <p>
-            The underlines and the width change are OpenType features: switches
-            inside the font, which the CSS property
+            The underlines and the score are OpenType features: switches inside
+            the font, which the CSS property
             <code>font-feature-settings</code> turns on and off.
           </p>
           <ul class="ss-downloads ss-features">
@@ -706,7 +706,7 @@ const usage = `<style>
             </li>
             <li>
               <span translate="no"><code>SPAM</code></span>
-              <span>Makes the text wider or narrower</span>
+              <span>Puts the score into the spacing</span>
               <span class="text-small color-2">Off by default</span>
             </li>
           </ul>
@@ -733,7 +733,7 @@ const usage = `<style>
             >
             by @shuding, a font that highlights code without JavaScript. Sans Spam
             follows Slop Sans’s method closely: the underline rules, the score in
-            the width and the way a page reads it. Its scripts were written separately,
+            the spacing and the way a page reads it. Its scripts were written separately,
             and no glyphs come from either project.
           </p>
           <p>

@@ -104,6 +104,13 @@
 
 .ss-lede {
   max-width: 24em;
+  /* -0.7px at the desktop size, and in proportion on a phone. */
+  letter-spacing: -0.022em;
+
+  /* The grey half starts a line of its own when it doesn't fit beside the first. */
+  & span {
+    display: inline-block;
+  }
 }
 
 .ss-jump {

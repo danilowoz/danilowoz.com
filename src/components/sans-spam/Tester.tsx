@@ -48,7 +48,7 @@ const NO_VERDICT: Record<Exclude<Reading, number>, [string, string]> = {
 
 const units = new Intl.NumberFormat("en-US");
 
-// The gauge runs from two cutoffs narrower to four cutoffs wider: most texts land inside it.
+// The gauge runs from a score of minus two cutoffs to plus four: most texts land inside it.
 const SCALE = [-2 * CUTOFF, 4 * CUTOFF];
 const place = (width: number) =>
   `${1 + (98 * (Math.min(Math.max(width, SCALE[0]), SCALE[1]) - SCALE[0])) / (SCALE[1] - SCALE[0])}%`;
