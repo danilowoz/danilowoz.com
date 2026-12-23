@@ -37,7 +37,7 @@ const NO_VERDICT: Record<Exclude<Reading, number>, [string, string]> = {
   loading: ["Loading the font…", ""],
   short: [
     "Too short to judge",
-    `Keep writing. The font needs ${MIN_CHARS} characters to judge a text.`,
+    `Keep writing. The font needs ${MIN_CHARS} characters to judge a text, and a link counts as one.`,
   ],
   "not-english": [
     "No verdict",
@@ -79,7 +79,6 @@ export const Tester = () => {
   const [subject, setSubject] = useState(sample.subject);
   const [body, setBody] = useState(sample.body);
   const [underlines, setUnderlines] = useState(true);
-  const [width, setWidth] = useState(false);
   const measured = useDeferredValue(body);
   const [reading, setReading] = useState<Reading>("loading");
 
@@ -106,7 +105,7 @@ export const Tester = () => {
   const [label, detail] = judged
     ? [
         reading > CUTOFF ? "Reads like spam" : "Not flagged",
-        `Width change: ${units.format(Math.abs(reading))} font units ${reading < 0 ? "narrower" : "wider"}. Flagged above ${units.format(CUTOFF)}.`,
+        `Score: ${reading < 0 ? "−" : ""}${units.format(Math.abs(reading))}. Flagged above ${units.format(CUTOFF)}.`,
       ]
     : NO_VERDICT[reading];
 
@@ -127,16 +126,15 @@ export const Tester = () => {
         </div>
         <div className="ss-switches">
           <Switch label="Underlines" on={underlines} onChange={setUnderlines} />
-          <Switch label="Width change" on={width} onChange={setWidth} />
         </div>
       </div>
 
       <div className="ss-mail">
-        {/* The font's own features do the work: the switches only turn them on and off. */}
+        {/* The font draws the underlines by itself: the switch only turns its two features off. */}
         <div
           className="ss-message"
           style={{
-            fontFeatureSettings: `"calt" ${+underlines}, "rclt" ${+underlines}, "SPAM" ${+width}`,
+            fontFeatureSettings: `"calt" ${+underlines}, "rclt" ${+underlines}`,
           }}
         >
           <div className="ss-message_head">
