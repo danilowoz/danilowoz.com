@@ -104,6 +104,11 @@
 
 .ss-lede {
   max-width: 24em;
+
+  /* The grey half starts a line of its own when it doesn't fit beside the first. */
+  & span {
+    display: inline-block;
+  }
 }
 
 .ss-jump {
