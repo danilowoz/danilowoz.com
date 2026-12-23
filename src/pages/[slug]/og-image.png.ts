@@ -7,7 +7,8 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const values = Object.values(blog);
-  const params = [];
+  // /ui is not a post, but its og:image address has the same shape.
+  const params = [{ params: { slug: "ui" }, props: { title: "UI garden" } }];
 
   for (let item of values) {
     const { frontmatter, url } = await item();
