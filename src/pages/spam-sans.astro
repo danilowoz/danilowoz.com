@@ -272,7 +272,20 @@ const usage = `<style>
           ><span>&#8592;</span> danilowoz.com</a
         >
 
-        <h1 class="ss-name" translate="no">Spam Sans</h1>
+        <h1 class="ss-name" translate="no">
+          Spam Sans
+          <span class="ss-guide" style="--at: 0.1365" aria-hidden="true"
+            ><i>Cap height</i></span
+          >
+          <span class="ss-guide" style="--at: 0.318" aria-hidden="true"
+            ><i>x-height</i></span
+          >
+          <span
+            class="ss-guide ss-guide_under"
+            style="--at: 0.864"
+            aria-hidden="true"><i>Baseline</i></span
+          >
+        </h1>
 
         <p class="text-large ss-lede">
           A font that underlines typical spam phrases,
@@ -297,24 +310,6 @@ const usage = `<style>
               clip-rule="evenodd"></path>
           </svg>
         </a>
-
-        <dl class="ss-facts text-small">
-          <div>
-            <dt>Style</dt>
-            <dd>Regular, based on Inter by Rasmus Andersson</dd>
-          </div>
-          <div>
-            <dt>Knows</dt>
-            <dd>
-              {list.phrases.length} phrases and {number.format(model.runs)} character
-              runs
-            </dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>Experimental, not ready for production</dd>
-          </div>
-        </dl>
       </header>
 
       <section class="ss-try" aria-label="Try it">
@@ -323,6 +318,24 @@ const usage = `<style>
           Everything runs in your browser. Nothing you type is sent anywhere.
         </p>
       </section>
+
+      <dl class="ss-facts text-small">
+        <div>
+          <dt>Style</dt>
+          <dd>Regular, based on Inter by Rasmus Andersson</dd>
+        </div>
+        <div>
+          <dt>Knows</dt>
+          <dd>
+            {list.phrases.length} phrases and {number.format(model.runs)} character
+            runs
+          </dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>Experimental, not ready for production</dd>
+        </div>
+      </dl>
 
       <section class="ss-section grid" id="how-it-works">
         <div><h2 class="text-large ss-title">How it works</h2></div>

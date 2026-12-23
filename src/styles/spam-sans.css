@@ -72,6 +72,35 @@
   text-indent: -0.05em;
   white-space: nowrap;
   margin: calc(var(--unit) * 2) 0 calc(var(--unit) * 2.25);
+  position: relative;
+  isolation: isolate;
+}
+
+/* The lines a type specimen hangs a name on, at Inter's own heights. */
+.ss-guide {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: calc(var(--at) * 1em);
+  border-top: 1px dashed var(--color-3);
+
+  /* Named only where the name is large enough to leave room between its lines. */
+  & i {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    font: 400 calc(var(--unit) * 0.6875) / 1.9 var(--sans-serif);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-2);
+  }
+}
+
+.ss-guide_under i {
+  top: 0;
+  bottom: auto;
 }
 
 .ss-lede {
@@ -84,9 +113,9 @@
 }
 
 .ss-facts {
+  grid-column: 1 / 4;
   display: grid;
   gap: calc(var(--unit) * 0.75) var(--unit);
-  margin-top: calc(var(--unit) * 3);
   line-height: 1.5;
 
   & dt {
@@ -255,6 +284,8 @@
   display: flex;
   align-items: baseline;
   gap: var(--unit);
+  /* A grid row is as wide as its longest line unless told otherwise, and a long sender ran off the card. */
+  min-width: 0;
 
   & > :last-child {
     flex: 1;
@@ -647,7 +678,27 @@
   }
 }
 
+/* The table of results only fits the narrowest phones in the small size. */
+@media screen and (max-width: 359px) {
+  .ss-table {
+    font-size: var(--text-size-small);
+
+    & th,
+    & td {
+      padding-left: calc(var(--unit) * 0.5);
+    }
+
+    & th:first-child {
+      padding-left: 0;
+    }
+  }
+}
+
 @media screen and (min-width: 600px) {
+  .ss-guide i {
+    display: block;
+  }
+
   .ss-facts {
     grid-template-columns: repeat(3, 1fr);
   }
