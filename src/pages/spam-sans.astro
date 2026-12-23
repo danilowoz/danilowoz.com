@@ -162,17 +162,47 @@ const results: { title: string; rows: [Group, string][] }[] = [
 ];
 
 const limits = [
-  "It only judges English prose. Anything else gets no verdict.",
-  "It only reads words. It cannot see reputation, authentication, links or images.",
-  `It misses ${percent.format(1 - byYear["2025"].flagged)} of the spam of 2025, ${percent.format(1 - byYear["2026"].flagged)} of the spam of 2026 and ${percent.format(1 - groups.nazario.flagged)} of the phishing. A phishing email that copies a real notification reads like the real one.`,
-  `It says nothing about a text under ${MIN_CHARS} characters, and little about one under 400.`,
-  "It learned from American and British email. Polite wording from elsewhere, such as “kindly”, can count against a text.",
-  "A few names and words from its training email move the score either way, so a verdict is easy to flip.",
-  "The recent legitimate email it learned from is from 2018, the recent spam from 2019 to 2024. What changed in between can count against a text.",
-  `It flags long marketing email more often: ${percent.format(byLength.kalantari["2000-4001"])} of those over 2,000 characters.`,
-  "It reads the first 4,000 characters of a text.",
-  "An underline needs the whole phrase on one line and in one style. A phrase that wraps keeps it on the first line only.",
-  "It is tested in Chromium only.",
+  ["It only judges English prose.", "Anything else gets no verdict."],
+  [
+    "It only reads words.",
+    "It cannot see reputation, authentication, links or images.",
+  ],
+  [
+    `It misses ${percent.format(1 - byYear["2025"].flagged)} of the spam of 2025, ${percent.format(1 - byYear["2026"].flagged)} of the spam of 2026 and ${percent.format(1 - groups.nazario.flagged)} of the phishing.`,
+    "A phishing email that copies a real notification reads like the real one.",
+  ],
+  [
+    "Short texts tell it little.",
+    `It says nothing about a text under ${MIN_CHARS} characters, and not much about one under 400.`,
+  ],
+  [
+    "It learned from American and British email.",
+    "Polite wording from elsewhere, such as “kindly”, can count against a text.",
+  ],
+  [
+    "A verdict is easy to flip.",
+    "A few names and words from its training email move the score either way.",
+  ],
+  [
+    "Its legitimate email ends in 2018.",
+    "The recent spam is from 2019 to 2024, so what changed in between can count against a text.",
+  ],
+  [
+    "It flags long marketing email more often.",
+    `${percent.format(byLength.kalantari["2000-4001"])} of the ones over 2,000 characters get flagged.`,
+  ],
+  [
+    "It stops reading after 4,000 characters.",
+    "Whatever comes later in a text does not count.",
+  ],
+  [
+    "An underline needs the whole phrase on one line and in one style.",
+    "A phrase that wraps keeps the underline on its first line only.",
+  ],
+  [
+    "It is only tested in Chromium.",
+    "Firefox and Safari may behave differently.",
+  ],
 ];
 
 const kilobytes = (file: string) =>
@@ -315,9 +345,9 @@ const usage = `<style>
             The font carries {list.phrases.length} phrases that spam uses at least
             ten times as often as legitimate email. When you type one, a rule inside
             the font swaps its letters for copies that have a red squiggle under
-            them. It needs no JavaScript and no markup, so it works in a plain text
-            box. The copies are as wide as the letters they replace, so the text
-            does not move.
+            them. <b>It needs no JavaScript and no markup</b>, so it works in a
+            plain text box. The copies are as wide as the letters they replace,
+            so the text does not move.
           </p>
           <figure class="ss-plate" translate="no">
             <div class="ss-plate_lines">
@@ -340,7 +370,7 @@ const usage = `<style>
             each with a weight learned from email. With its
             <code>SPAM</code> feature on, every run it finds makes the text slightly
             wider or narrower. Measure a text with the feature off, then with it
-            on, and the difference in width is the score. Above
+            on, and <b>the difference in width is the score</b>. Above
             {number.format(model.cutoff)} font units, the font calls the text spam.
           </p>
           <figure class="ss-plate" translate="no">
@@ -370,7 +400,7 @@ const usage = `<style>
 
           <h3 class="text-medium color-0">The training</h3>
           <p>
-            None of it comes from a list of “spam trigger words”. The phrases
+            <b>None of it comes from a list of “spam trigger words”.</b> The phrases
             and the weights were learned from {number.format(learned)} emails and
             checked on {number.format(tested)} more. The spam and the legitimate
             email are paired by period, because otherwise the font would learn what
@@ -385,10 +415,10 @@ const usage = `<style>
         <div><h2 class="text-large ss-title">What it is not</h2></div>
         <div class="ss-content color-1">
           <p>
-            It is not a deliverability check. Mailbox providers decide where an
-            email lands mostly from the sender’s reputation, its authentication
-            and how recipients react, and much less from its words. Lists of
-            “spam trigger words” are mostly folklore, as
+            <b>It is not a deliverability check.</b> Mailbox providers decide where
+            an email lands mostly from the sender’s reputation, its authentication
+            and how recipients react, and much less from its words. Lists of “spam
+            trigger words” are mostly folklore, as
             <a
               href="https://www.litmus.com/blog/why-spam-trigger-words-are-a-thing-of-the-past"
               target="_blank"
@@ -419,8 +449,8 @@ const usage = `<style>
             }
             emails and passages to test on, from nine collections, all in English.
             They are sampled so that no sender, year, party or campaign dominates.
-            The font contains none of that text, only the weights and phrases learned
-            from it.
+            <b>The font contains none of that text</b>, only the weights and
+            phrases learned from it.
           </p>
           <ul class="ss-ledger">
             {
@@ -477,8 +507,10 @@ const usage = `<style>
             learned from is left out. For the last column the font sees at most
             a random 200 to 1,000 characters of each email. That is a stretch
             cut from the email, or the whole email when it is shorter, as
-            {uncut("untroubled")}% of the spam trap emails are. The method was
-            tuned with these numbers in view, so they are a little optimistic.
+            {uncut("untroubled")}% of the spam trap emails are. <b
+              >The method was tuned with these numbers in view, so they are a
+              little optimistic.</b
+            >
           </p>
           <table class="ss-table">
             <thead>
@@ -512,8 +544,8 @@ const usage = `<style>
             }
           </table>
           <p>
-            Newer spam gets past it more often. The spam trap row has the same
-            number of emails from each year, and the font flags
+            <b>Newer spam gets past it more often.</b> The spam trap row has the
+            same number of emails from each year, and the font flags
             {percent.format(byYear["2025"].flagged)} of the 2025 spam and
             {percent.format(byYear["2026"].flagged)} of the 2026 spam. Of the fundraising
             email it flags {percent.format(byParty.D.flagged)} of the Democratic,
@@ -523,10 +555,11 @@ const usage = `<style>
             {otherParties} emails from other parties are too few for a share.
           </p>
           <p>
-            The sets under 200 emails are small, so their shares are rough. The
-            marketing rows also depend on few senders, {senders.tested} for the test
-            and {senders.cutoff} for the cutoff. With a different draw of senders
-            the
+            <b
+              >The sets under 200 emails are small, so their shares are rough.</b
+            > The marketing rows also depend on few senders, {senders.tested} for
+            the test and {senders.cutoff} for the cutoff. With a different draw of
+            senders the
             {percent.format(groups.kalantari.flagged)} could land anywhere between
             {percent.format(senders.flagged_range.low)} and
             {percent.format(senders.flagged_range.high)}, and the cutoff between
@@ -536,7 +569,7 @@ const usage = `<style>
             {percent.format(senders.spam_trap_range.high)}.
           </p>
           <p>
-            The underlines are rarer. At least one shows up in
+            <b>The underlines are rarer.</b> At least one shows up in
             {percent.format(list.spam_underlined.untroubled.share)} of the 2025–2026
             spam, and in
             {
@@ -553,10 +586,11 @@ const usage = `<style>
         <div><h2 class="text-large ss-title">The phrases</h2></div>
         <div class="ss-content color-1">
           <p>
-            Phrases of two to five words that spam carries at least ten times as
-            often as legitimate email, in both the 1999–2005 collections and the
-            2018–2024 ones. Single words, names and unsubscribe wording are left
-            out. A 0 stands for any digit.
+            Phrases of two to five words that spam carries <b
+              >at least ten times as often as legitimate email</b
+            >, in both the 1999–2005 collections and the 2018–2024 ones. Single
+            words, names and unsubscribe wording are left out. A 0 stands for
+            any digit.
           </p>
         </div>
         <ul class="ss-phrases" translate="no">
@@ -568,7 +602,13 @@ const usage = `<style>
         <div><h2 class="text-large ss-title">Limits</h2></div>
         <div class="ss-content color-1">
           <ul class="ss-list">
-            {limits.map((limit) => <li>{limit}</li>)}
+            {
+              limits.map(([lead, rest]) => (
+                <li>
+                  <b>{lead}</b> {rest}
+                </li>
+              ))
+            }
           </ul>
         </div>
       </section>
@@ -578,7 +618,7 @@ const usage = `<style>
         <div class="ss-content color-1">
           <p>
             Download the font and, for the score, a small JavaScript module.
-            Both are experimental and not ready for production.
+            <b>Both are experimental and not ready for production.</b>
           </p>
           <ul class="ss-downloads">
             {
