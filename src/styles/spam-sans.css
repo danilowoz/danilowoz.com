@@ -139,11 +139,12 @@
 
 .ss-mail {
   --ss-inset: calc(var(--unit) * 1.25);
-  /* How far the toolbar's buttons sit from the frame. Their corners are the frame's, less this gap. */
+  /* How far the toolbar's buttons sit from the frame. A button is rounded like a card on the
+     home page, and the frame's corner runs around it at this distance. */
   --ss-gap: calc(var(--unit) * 0.375);
 
   background: #fff;
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) + var(--ss-gap));
   corner-shape: squircle;
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -173,7 +174,7 @@
   /* A label starts where the email's own text starts. */
   & button {
     padding: calc(var(--unit) * 0.45) calc(var(--ss-inset) - var(--ss-gap));
-    border-radius: max(2px, calc(var(--radius) - var(--ss-gap)));
+    border-radius: var(--radius);
     corner-shape: squircle;
     color: var(--color-1);
     transition:
