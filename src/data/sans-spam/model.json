@@ -1,8 +1,8 @@
 {
   "scale": 1000,
-  "cutoff": 1507,
-  "runs": 3771,
-  "runs_tested": 18083,
+  "cutoff": 1647,
+  "runs": 3711,
+  "runs_tested": 18042,
   "target": 0.02,
   "groups": {
     "enron-spam": {
@@ -10,37 +10,37 @@
       "fitted": true,
       "documents": 9914,
       "tested": 1983,
-      "flagged": 0.842158,
+      "flagged": 0.829551,
       "excerpts": 1897,
       "excerpts_cut": 1093,
-      "flagged_excerpts": 0.702688
+      "flagged_excerpts": 0.680548
     },
     "enron-ham": {
       "spam": false,
       "fitted": true,
       "documents": 12214,
       "tested": 2407,
-      "flagged": 0.007894,
-      "excerpts": 2340,
-      "excerpts_cut": 1606,
-      "flagged_excerpts": 0.00812
+      "flagged": 0.007063,
+      "excerpts": 2345,
+      "excerpts_cut": 1611,
+      "flagged_excerpts": 0.005544
     },
     "sa-spam": {
       "spam": true,
       "fitted": true,
       "documents": 1598,
       "tested": 347,
-      "flagged": 0.896254,
+      "flagged": 0.887608,
       "excerpts": 344,
       "excerpts_cut": 246,
-      "flagged_excerpts": 0.752907
+      "flagged_excerpts": 0.726744
     },
     "sa-ham": {
       "spam": false,
       "fitted": true,
       "documents": 2717,
       "tested": 526,
-      "flagged": 0.01711,
+      "flagged": 0.015209,
       "excerpts": 516,
       "excerpts_cut": 375,
       "flagged_excerpts": 0.007752
@@ -50,60 +50,60 @@
       "fitted": true,
       "documents": 27293,
       "tested": 6940,
-      "flagged": 0.64683,
+      "flagged": 0.605187,
       "excerpts": 6894,
       "excerpts_cut": 4978,
-      "flagged_excerpts": 0.474616
+      "flagged_excerpts": 0.43255
     },
     "kalantari": {
       "spam": false,
       "fitted": true,
       "documents": 15084,
       "tested": 3145,
-      "flagged": 0.030843,
+      "flagged": 0.029253,
       "excerpts": 3104,
       "excerpts_cut": 2581,
-      "flagged_excerpts": 0.033183
+      "flagged_excerpts": 0.026095
     },
     "nazario": {
       "spam": true,
       "fitted": false,
       "documents": 2353,
       "tested": 2353,
-      "flagged": 0.447514,
+      "flagged": 0.40884,
       "excerpts": 2338,
       "excerpts_cut": 985,
-      "flagged_excerpts": 0.368263
+      "flagged_excerpts": 0.332763
     },
     "phishplens-spam": {
       "spam": true,
       "fitted": false,
       "documents": 159,
       "tested": 159,
-      "flagged": 0.421384,
+      "flagged": 0.383648,
       "excerpts": 156,
       "excerpts_cut": 90,
-      "flagged_excerpts": 0.320513
+      "flagged_excerpts": 0.282051
     },
     "phishplens-ham": {
       "spam": false,
       "fitted": false,
       "documents": 66,
       "tested": 66,
-      "flagged": 0.136364,
+      "flagged": 0.151515,
       "excerpts": 66,
       "excerpts_cut": 50,
-      "flagged_excerpts": 0.106061
+      "flagged_excerpts": 0.060606
     },
     "political": {
       "spam": false,
       "fitted": false,
       "documents": 4077,
       "tested": 4077,
-      "flagged": 0.077508,
+      "flagged": 0.069904,
       "excerpts": 4057,
       "excerpts_cut": 3650,
-      "flagged_excerpts": 0.05546
+      "flagged_excerpts": 0.044121
     },
     "templates": {
       "spam": false,
@@ -120,49 +120,49 @@
       "fitted": false,
       "documents": 1856,
       "tested": 1856,
-      "flagged": 0.047953,
+      "flagged": 0.037177,
       "excerpts": 1851,
       "excerpts_cut": 1339,
-      "flagged_excerpts": 0.037277
+      "flagged_excerpts": 0.029714
     }
   },
   "by_length": {
     "untroubled": {
-      "200-400": 0.290201,
-      "400-1000": 0.594331,
-      "1000-2000": 0.770919,
-      "2000-4001": 0.673111
+      "200-400": 0.253769,
+      "400-1000": 0.543254,
+      "1000-2000": 0.747142,
+      "2000-4001": 0.657293
     },
     "kalantari": {
-      "200-400": 0.023566,
-      "400-1000": 0.032624,
-      "1000-2000": 0.027184,
-      "2000-4001": 0.040842
+      "200-400": 0.016393,
+      "400-1000": 0.027473,
+      "1000-2000": 0.028155,
+      "2000-4001": 0.043317
     }
   },
   "by_year": {
     "2025": {
       "tested": 3441,
-      "flagged": 0.747167,
+      "flagged": 0.721883,
       "excerpts": 3406,
       "excerpts_cut": 2355,
-      "flagged_excerpts": 0.590135
+      "flagged_excerpts": 0.556371
     },
     "2026": {
       "tested": 3499,
-      "flagged": 0.548157,
+      "flagged": 0.490426,
       "excerpts": 3488,
       "excerpts_cut": 2623,
-      "flagged_excerpts": 0.361812
+      "flagged_excerpts": 0.31164
     }
   },
   "by_party": {
     "D": {
       "tested": 1500,
-      "flagged": 0.039333,
+      "flagged": 0.032,
       "excerpts": 1495,
       "excerpts_cut": 1420,
-      "flagged_excerpts": 0.031438
+      "flagged_excerpts": 0.021405
     },
     "G": {
       "tested": 6,
@@ -180,34 +180,34 @@
     },
     "NA": {
       "tested": 1051,
-      "flagged": 0.12274,
+      "flagged": 0.114177,
       "excerpts": 1048,
       "excerpts_cut": 949,
-      "flagged_excerpts": 0.083969
+      "flagged_excerpts": 0.071565
     },
     "R": {
       "tested": 1500,
-      "flagged": 0.085333,
+      "flagged": 0.078,
       "excerpts": 1489,
       "excerpts_cut": 1257,
-      "flagged_excerpts": 0.060443
+      "flagged_excerpts": 0.048355
     }
   },
   "senders": {
     "marketing": 861,
     "cutoff": 121,
     "cutoff_range": {
-      "low": 951,
-      "high": 2258
+      "low": 1025,
+      "high": 2565
     },
     "tested": 194,
     "flagged_range": {
-      "low": 0.018739,
-      "high": 0.044609
+      "low": 0.017191,
+      "high": 0.043146
     },
     "spam_trap_range": {
-      "low": 0.511527,
-      "high": 0.741066
+      "low": 0.459366,
+      "high": 0.715562
     }
   }
 }

@@ -2,11 +2,11 @@
 import { statSync } from "node:fs";
 import Footer from "../components/Footer.astro";
 import MainHead from "../components/MainHead.astro";
-import { Tester } from "../components/spam-sans/Tester";
-import model from "../data/spam-sans/model.json";
-import list from "../data/spam-sans/phrases.json";
-import { MIN_CHARS } from "../data/spam-sans/spam-sans.js";
-import "../styles/spam-sans.css";
+import { Tester } from "../components/sans-spam/Tester";
+import model from "../data/sans-spam/model.json";
+import list from "../data/sans-spam/phrases.json";
+import { MIN_CHARS } from "../data/sans-spam/sans-spam.js";
+import "../styles/sans-spam.css";
 
 export const prerender = true;
 
@@ -206,24 +206,24 @@ const limits = [
 ];
 
 const kilobytes = (file: string) =>
-  `${Math.round(statSync(`${process.cwd()}/public/spam-sans/${file}`).size / 1024)} KB`;
+  `${Math.round(statSync(`${process.cwd()}/public/sans-spam/${file}`).size / 1024)} KB`;
 
 const downloads = [
-  ["spam-sans.woff2", "Font, WOFF2", kilobytes("spam-sans.woff2")],
-  ["spam-sans.ttf", "Font, TTF", kilobytes("spam-sans.ttf")],
-  ["spam-sans.js", "Module, JavaScript", ""],
+  ["sans-spam.woff2", "Font, WOFF2", kilobytes("sans-spam.woff2")],
+  ["sans-spam.ttf", "Font, TTF", kilobytes("sans-spam.ttf")],
+  ["sans-spam.js", "Module, JavaScript", ""],
   ["OFL.txt", "License", ""],
 ];
 
 const usage = `<style>
   @font-face {
-    font-family: "Spam Sans";
-    src: url("spam-sans.woff2") format("woff2");
+    font-family: "Sans Spam";
+    src: url("sans-spam.woff2") format("woff2");
   }
 
   /* The underlines come with the font. */
   textarea {
-    font-family: "Spam Sans", sans-serif;
+    font-family: "Sans Spam", sans-serif;
   }
 </style>
 
@@ -231,7 +231,7 @@ const usage = `<style>
 <output></output>
 
 <script type="module">
-  import { CUTOFF, spamWidth } from "./spam-sans.js";
+  import { CUTOFF, spamWidth } from "./sans-spam.js";
 
   const textarea = document.querySelector("textarea");
   const output = document.querySelector("output");
@@ -239,7 +239,7 @@ const usage = `<style>
   function judge() {
     // null: under ${MIN_CHARS} characters, not running English,
     // or the font did not load.
-    const width = spamWidth(textarea.value, '"Spam Sans"');
+    const width = spamWidth(textarea.value, '"Sans Spam"');
     output.textContent =
       width === null
         ? "No verdict"
@@ -249,16 +249,16 @@ const usage = `<style>
   }
 
   textarea.addEventListener("input", judge);
-  document.fonts.load('1em "Spam Sans"').then(judge, judge);
+  document.fonts.load('1em "Sans Spam"').then(judge, judge);
 </script>`;
 ---
 
 <html lang="en">
   <head>
-    <MainHead title="Spam Sans" {description} />
+    <MainHead title="Sans Spam" {description} />
     <link
       rel="preload"
-      href="/spam-sans/spam-sans.woff2"
+      href="/sans-spam/sans-spam.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -273,7 +273,7 @@ const usage = `<style>
         >
 
         <h1 class="ss-name" translate="no">
-          Spam Sans
+          Sans Spam
           <span class="ss-guide" style="--at: 0.1365" aria-hidden="true"
             ><i>Cap height</i></span
           >
@@ -355,11 +355,11 @@ const usage = `<style>
               <p class="ss-plate_plain">
                 Contact us today to see if you qualify.
               </p>
-              <span class="ss-plate_label">Spam Sans</span>
+              <span class="ss-plate_label">Sans Spam</span>
               <p>Contact us today to see if you qualify.</p>
             </div>
             <figcaption class="text-small color-2">
-              The same sentence in Inter, then in Spam Sans. The font draws the
+              The same sentence in Inter, then in Sans Spam. The font draws the
               underlines by itself.
             </figcaption>
           </figure>
@@ -652,7 +652,7 @@ const usage = `<style>
               downloads.map(([file, label, size]) => (
                 <li>
                   <a
-                    href={`/spam-sans/${file}`}
+                    href={`/sans-spam/${file}`}
                     download
                     class="text-highlight"
                   >
@@ -711,7 +711,7 @@ const usage = `<style>
               >Inter</a
             >
             by Rasmus Andersson, so the font is released under Inter’s
-            <a href="/spam-sans/OFL.txt">SIL Open Font License 1.1</a>.
+            <a href="/sans-spam/OFL.txt">SIL Open Font License 1.1</a>.
           </p>
         </div>
       </section>

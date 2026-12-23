@@ -1,4 +1,4 @@
-// Spam Sans: the module that reads the score out of the font.
+// Sans Spam: the module that reads the score out of the font.
 // Experimental, not ready for production.
 // SPDX-License-Identifier: MIT
 
@@ -6,11 +6,11 @@
 export const MIN_CHARS = 200;
 
 /** A text reads like spam when `spamWidth` is above this. */
-export const CUTOFF = 1507;
+export const CUTOFF = 1647;
 
 /** A text the font always widens, by `PROBE_GAIN` font units. */
 export const PROBE = ' !!!! ';
-export const PROBE_GAIN = 895;
+export const PROBE_GAIN = 997;
 
 const MAX_CHARS = 4000;
 const OTHER = '\u00a4';

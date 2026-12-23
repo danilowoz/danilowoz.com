@@ -1,8 +1,8 @@
 import { useDeferredValue, useEffect, useState } from "react";
 // @ts-ignore: plain JavaScript on purpose, it is the same file the page offers as a download
-import { CUTOFF, MIN_CHARS, readSpam } from "../../data/spam-sans/spam-sans.js";
+import { CUTOFF, MIN_CHARS, readSpam } from "../../data/sans-spam/sans-spam.js";
 
-const FONT = '"Spam Sans"';
+const FONT = '"Sans Spam"';
 
 const SAMPLES = [
   {

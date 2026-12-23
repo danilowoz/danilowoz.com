@@ -1,13 +1,13 @@
 @font-face {
-  font-family: "Spam Sans";
-  src: url("/spam-sans/spam-sans.woff2") format("woff2");
+  font-family: "Sans Spam";
+  src: url("/sans-spam/sans-spam.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 .ss {
-  --ss-font: "Spam Sans", var(--sans-serif);
+  --ss-font: "Sans Spam", var(--sans-serif);
   /* The red the font draws its squiggle in, and a darker one that text can be read in. */
   --ss-red: #e5484d;
   --ss-red-text: #ce2c31;
@@ -47,6 +47,8 @@
  */
 .ss-hero {
   grid-column: 1 / 4;
+  /* The name is sized from this box's width. */
+  container-type: inline-size;
 }
 
 .ss-back span {
@@ -58,14 +60,11 @@
   transform: translateX(calc(var(--unit) * -0.2));
 }
 
-/* The name runs the width of the page: 4.83 is its width in ems at this tracking. */
+/* The name runs the width of the page: 4.784 is how far its ink reaches, in ems, at this tracking. */
 .ss-name {
   font-family: var(--ss-font);
   font-weight: 400;
-  font-size: min(
-    calc((100vw - var(--unit) * 3) / 4.83),
-    calc(var(--unit) * 58 / 4.83)
-  );
+  font-size: calc(100cqi / 4.784);
   line-height: 1;
   letter-spacing: -0.04em;
   /* Pulled left by the S's own side bearing, so its stem stands on the page's edge. */
@@ -480,7 +479,7 @@
   color: var(--color-2);
 }
 
-/* Spam Sans with its underlines switched off is Inter, letter for letter. */
+/* Sans Spam with its underlines switched off is Inter, letter for letter. */
 .ss-plate_lines .ss-plate_plain {
   font-feature-settings:
     "calt" 0,
