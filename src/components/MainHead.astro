@@ -35,10 +35,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 <meta
   property="og:image"
-  content={`https://danilowoz.com${Astro.url.pathname.replace(
-    "/blog",
-    "",
-  )}/og-image.png`}
+  content={`https://danilowoz.com${Astro.url.pathname
+    .replace("/blog", "")
+    .replace(/\/$/, "")}/og-image.png`}
 />
 
 <meta property="og:image:alt" content="@danilowoz" />
