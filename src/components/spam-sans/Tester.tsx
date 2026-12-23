@@ -43,15 +43,15 @@ const NO_VERDICT: Record<Exclude<Reading, number>, [string, string]> = {
     "No verdict",
     "The font only judges English prose. This text has too few common English words.",
   ],
-  "no-font": ["No verdict", "The font did not load."],
+  "no-font": ["No verdict", "The font didn’t load."],
 };
 
 const units = new Intl.NumberFormat("en-US");
 
-// The scale runs from two cutoffs narrower to four cutoffs wider: most texts land inside it.
+// The gauge runs from two cutoffs narrower to four cutoffs wider: most texts land inside it.
 const SCALE = [-2 * CUTOFF, 4 * CUTOFF];
 const place = (width: number) =>
-  `${(100 * (Math.min(Math.max(width, SCALE[0]), SCALE[1]) - SCALE[0])) / (SCALE[1] - SCALE[0])}%`;
+  `${1 + (98 * (Math.min(Math.max(width, SCALE[0]), SCALE[1]) - SCALE[0])) / (SCALE[1] - SCALE[0])}%`;
 
 const Switch = ({
   label,
@@ -105,13 +105,13 @@ export const Tester = () => {
   const state = judged ? (reading > CUTOFF ? "spam" : "clear") : "none";
   const [label, detail] = judged
     ? [
-        reading > CUTOFF ? "Reads like spam" : "No strong spam signal",
-        `The body got ${units.format(Math.abs(reading))} font units ${reading < 0 ? "narrower" : "wider"}. It takes more than ${units.format(CUTOFF)} wider to be flagged.`,
+        reading > CUTOFF ? "Reads like spam" : "Not flagged",
+        `Width change: ${units.format(Math.abs(reading))} font units ${reading < 0 ? "narrower" : "wider"}. Flagged above ${units.format(CUTOFF)}.`,
       ]
     : NO_VERDICT[reading];
 
   return (
-    <div className="ss-mail">
+    <div className="ss-tester">
       <div className="ss-options text-small">
         <div className="ss-samples" role="group" aria-label="Sample emails">
           {SAMPLES.map((option) => (
@@ -127,56 +127,44 @@ export const Tester = () => {
         </div>
         <div className="ss-switches">
           <Switch label="Underlines" on={underlines} onChange={setUnderlines} />
-          <Switch label="Width" on={width} onChange={setWidth} />
+          <Switch label="Width change" on={width} onChange={setWidth} />
         </div>
       </div>
 
-      {/* The font's own features do the work: the switches only turn them on and off. */}
-      <div
-        className="ss-message"
-        style={{
-          fontFeatureSettings: `"calt" ${+underlines}, "rclt" ${+underlines}, "SPAM" ${+width}`,
-        }}
-      >
-        <div className="ss-message_row">
-          <span className="ss-message_label text-small">From</span>
-          <span translate="no">{sample.from}</span>
-        </div>
-        <div className="ss-message_row">
-          <span className="ss-message_label text-small">To</span>
-          <span translate="no">you@example.com</span>
-        </div>
-        <label className="ss-message_row">
-          <span className="ss-message_label text-small">Subject</span>
-          <input
+      <div className="ss-mail">
+        {/* The font's own features do the work: the switches only turn them on and off. */}
+        <div
+          className="ss-message"
+          style={{
+            fontFeatureSettings: `"calt" ${+underlines}, "rclt" ${+underlines}, "SPAM" ${+width}`,
+          }}
+        >
+          <div className="ss-message_head">
+            <div className="ss-message_row">
+              <span className="ss-message_label text-small">From</span>
+              <span translate="no">{sample.from}</span>
+            </div>
+            <label className="ss-message_row">
+              <span className="ss-message_label text-small">Subject</span>
+              <input
+                spellCheck={false}
+                value={subject}
+                onChange={(event) => setSubject(event.target.value)}
+              />
+            </label>
+          </div>
+          <textarea
+            aria-label="Email body"
             spellCheck={false}
-            value={subject}
-            onChange={(event) => setSubject(event.target.value)}
+            value={body}
+            onChange={(event) => setBody(event.target.value)}
           />
-        </label>
-        <textarea
-          aria-label="Email body"
-          spellCheck={false}
-          value={body}
-          onChange={(event) => setBody(event.target.value)}
-        />
-      </div>
+        </div>
 
-      <div className="ss-status">
-        {/* The gauge repeats what the sentence under it says, so screen readers skip it. */}
+        {/* The line under the email is the gauge: red past the cutoff, with a mark where this text
+            stands. It repeats what the words under it say, so screen readers skip it. */}
         <div className="ss-gauge" aria-hidden data-state={state}>
           <span className="ss-gauge_zone" style={{ left: place(CUTOFF) }} />
-          <span className="ss-gauge_end">narrower</span>
-          <span className="ss-gauge_mark" style={{ left: place(0) }}>
-            0
-          </span>
-          <span
-            className="ss-gauge_mark ss-gauge_cutoff"
-            style={{ left: place(CUTOFF) }}
-          >
-            {units.format(CUTOFF)}
-          </span>
-          <span className="ss-gauge_end ss-gauge_wider">wider</span>
           {judged && (
             <span
               className="ss-gauge_needle"
@@ -193,8 +181,8 @@ export const Tester = () => {
             data-state={state}
           >
             {label}
-          </span>{" "}
-          <span className="color-1">{detail}</span>
+          </span>
+          <span className="text-small color-2">{detail}</span>
         </p>
       </div>
     </div>
