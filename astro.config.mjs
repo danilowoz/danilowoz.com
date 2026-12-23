@@ -6,7 +6,7 @@ import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://danilowoz",
+	site: "https://danilowoz.com",
 
 	integrations: [
 		react(),
