@@ -1,0 +1,406 @@
+{
+  "phrases": [
+    {
+      "phrase": "free quote",
+      "per_1000_spam": 9.68,
+      "per_1000_marketing": 0.25
+    },
+    {
+      "phrase": "dear valued",
+      "per_1000_spam": 8.01,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "decided to contact",
+      "per_1000_spam": 6.04,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "next of kin",
+      "per_1000_spam": 5.99,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "total sum",
+      "per_1000_spam": 5.95,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "now to see",
+      "per_1000_spam": 5.7,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "business proposal",
+      "per_1000_spam": 5.11,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "foreign partner",
+      "per_1000_spam": 4.96,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "term life insurance",
+      "per_1000_spam": 4.27,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "transfer of the fund",
+      "per_1000_spam": 4.27,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "foreign account",
+      "per_1000_spam": 4.03,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "foreign accounts",
+      "per_1000_spam": 4.03,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "million us dollars",
+      "per_1000_spam": 3.93,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "available in all states",
+      "per_1000_spam": 3.83,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "own share",
+      "per_1000_spam": 3.68,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "transferred into your account",
+      "per_1000_spam": 3.59,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "operate foreign",
+      "per_1000_spam": 3.49,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "designated bank",
+      "per_1000_spam": 3.44,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "transfer the funds",
+      "per_1000_spam": 3.39,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "allowed to operate",
+      "per_1000_spam": 3.19,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "beneficiary of this fund",
+      "per_1000_spam": 3.19,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "product and service",
+      "per_1000_spam": 3.14,
+      "per_1000_marketing": 0.17
+    },
+    {
+      "phrase": "urgent reply",
+      "per_1000_spam": 3.14,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "original contractor",
+      "per_1000_spam": 3.1,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "transfer of this money",
+      "per_1000_spam": 3.1,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "united states dollars",
+      "per_1000_spam": 3.1,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "arrival in your country",
+      "per_1000_spam": 3.05,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "contract awarded",
+      "per_1000_spam": 3.05,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "online pharmacy",
+      "per_1000_spam": 3.05,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "owner of the account",
+      "per_1000_spam": 3.05,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "rest assured that this transaction",
+      "per_1000_spam": 3.05,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "secure ordering",
+      "per_1000_spam": 3.05,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "account as soon",
+      "per_1000_spam": 3.0,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "proposal is acceptable",
+      "per_1000_spam": 3.0,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "smooth transfer",
+      "per_1000_spam": 3.0,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "solicit for your assistance",
+      "per_1000_spam": 3.0,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "dollars only",
+      "per_1000_spam": 2.85,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "give you 00",
+      "per_1000_spam": 2.8,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "take only",
+      "per_1000_spam": 2.65,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "simple form",
+      "per_1000_spam": 2.51,
+      "per_1000_marketing": 0.17
+    },
+    {
+      "phrase": "fat loss",
+      "per_1000_spam": 2.31,
+      "per_1000_marketing": 0.17
+    },
+    {
+      "phrase": "only takes 0",
+      "per_1000_spam": 2.31,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "see if you qualify",
+      "per_1000_spam": 2.21,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "tried everything",
+      "per_1000_spam": 2.21,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "congratulations once again",
+      "per_1000_spam": 2.16,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "dear client",
+      "per_1000_spam": 2.11,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "quality product",
+      "per_1000_spam": 2.06,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "investment in your country",
+      "per_1000_spam": 2.01,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "million united",
+      "per_1000_spam": 2.01,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "utmost confidentiality",
+      "per_1000_spam": 1.92,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "funds as soon",
+      "per_1000_spam": 1.87,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "united state dollars",
+      "per_1000_spam": 1.87,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "confirm your information",
+      "per_1000_spam": 1.82,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "network of lenders",
+      "per_1000_spam": 1.82,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "dont miss",
+      "per_1000_spam": 1.67,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "secure service",
+      "per_1000_spam": 1.67,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "business transaction",
+      "per_1000_spam": 1.62,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "main products",
+      "per_1000_spam": 1.57,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "order discounts",
+      "per_1000_spam": 1.57,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "contact us today",
+      "per_1000_spam": 1.52,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "fund into your account",
+      "per_1000_spam": 1.52,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "hundred and fifty thousand",
+      "per_1000_spam": 1.52,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "urgent business",
+      "per_1000_spam": 1.52,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "overseas account",
+      "per_1000_spam": 1.47,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "private email address",
+      "per_1000_spam": 1.42,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "account officer",
+      "per_1000_spam": 1.33,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "company profile",
+      "per_1000_spam": 1.33,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "charity organization",
+      "per_1000_spam": 1.28,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "notice was sent",
+      "per_1000_spam": 1.28,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "only take 0",
+      "per_1000_spam": 1.28,
+      "per_1000_marketing": 0.08
+    },
+    {
+      "phrase": "through my private",
+      "per_1000_spam": 1.28,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "completely satisfied",
+      "per_1000_spam": 1.23,
+      "per_1000_marketing": 0.0
+    },
+    {
+      "phrase": "contacting you because",
+      "per_1000_spam": 1.23,
+      "per_1000_marketing": 0.0
+    }
+  ],
+  "listed_before_last_step": 89,
+  "spam_underlined": {
+    "enron-spam": {
+      "mails": 1983,
+      "share": 0.123
+    },
+    "sa-spam": {
+      "mails": 347,
+      "share": 0.1902
+    },
+    "untroubled": {
+      "mails": 6940,
+      "share": 0.07
+    },
+    "nazario": {
+      "mails": 2353,
+      "share": 0.0582
+    },
+    "phishplens-spam": {
+      "mails": 159,
+      "share": 0.044
+    }
+  },
+  "legitimate_underlined_before_last_step": {
+    "enron-ham": {
+      "mails": 2407,
+      "share": 0.0046
+    },
+    "sa-ham": {
+      "mails": 526,
+      "share": 0.0095
+    },
+    "kalantari": {
+      "mails": 3145,
+      "share": 0.0064
+    }
+  }
+}

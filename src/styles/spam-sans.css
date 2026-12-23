@@ -1,0 +1,777 @@
+@font-face {
+  font-family: "Spam Sans";
+  src: url("/spam-sans/spam-sans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.ss {
+  --ss-font: "Spam Sans", var(--sans-serif);
+  /* The red the font draws its squiggle in, and a darker one that text can be read in. */
+  --ss-red: #e5484d;
+  --ss-red-text: #ce2c31;
+  /* The site's dashed hairline, as in the ruler behind the home page. */
+  --ss-dash: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 50%, transparent 0) 0
+    0 / 7px 1px repeat-x;
+  --ss-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--unit) * 1);
+  padding-bottom: calc(var(--unit) * 1);
+
+  & :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  & button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+  }
+
+  & code {
+    padding: 0.05em 0.3em;
+    font-family: var(--ss-mono);
+    font-size: 0.875em;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 0.3em;
+  }
+}
+
+/**
+ * Hero
+ */
+.ss-hero {
+  grid-column: 1 / 4;
+}
+
+.ss-back span {
+  display: inline-block;
+  transition: transform var(--transition);
+}
+
+.ss-back:hover span {
+  transform: translateX(calc(var(--unit) * -0.2));
+}
+
+/* The name runs the width of the page: 4.83 is its width in ems at this tracking. */
+.ss-name {
+  font-family: var(--ss-font);
+  font-weight: 400;
+  font-size: min(
+    calc((100vw - var(--unit) * 3) / 4.83),
+    calc(var(--unit) * 58 / 4.83)
+  );
+  line-height: 1;
+  letter-spacing: -0.04em;
+  /* Pulled left by the S's own side bearing, so its stem stands on the page's edge. */
+  text-indent: -0.05em;
+  white-space: nowrap;
+  margin: calc(var(--unit) * 2) 0 calc(var(--unit) * 2.25);
+  position: relative;
+  isolation: isolate;
+}
+
+/* The lines a type specimen hangs a name on, at Inter's own heights. */
+.ss-guide {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: calc(var(--at) * 1em);
+  border-top: 1px dashed var(--color-3);
+
+  /* Named only where the name is large enough to leave room between its lines. */
+  & i {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    font: 400 calc(var(--unit) * 0.6875) / 1.9 var(--sans-serif);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-2);
+  }
+}
+
+.ss-guide_under i {
+  top: 0;
+  bottom: auto;
+}
+
+.ss-lede {
+  max-width: 24em;
+}
+
+.ss-jump {
+  margin-top: calc(var(--unit) * 1.5);
+  font-size: var(--text-size-base);
+}
+
+.ss-facts {
+  display: grid;
+  gap: calc(var(--unit) * 0.75) var(--unit);
+  margin-top: calc(var(--unit) * 3);
+  padding-top: var(--unit);
+  background: var(--ss-dash);
+  line-height: 1.5;
+
+  & dt {
+    color: var(--color-2);
+  }
+}
+
+/**
+ * The email: a toolbar of samples and switches, the message, and the verdict as its status bar
+ */
+.ss-try {
+  grid-column: 1 / 4;
+  margin: calc(var(--unit) * 3) 0;
+
+  & > p {
+    margin-top: var(--unit);
+  }
+}
+
+.ss-mail {
+  --ss-inset: calc(var(--unit) * 1.25);
+  /* How far the toolbar's buttons sit from the frame. Their corners are the frame's, less this gap. */
+  --ss-gap: calc(var(--unit) * 0.375);
+
+  background: #fff;
+  border-radius: var(--radius);
+  corner-shape: squircle;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+
+  &:focus-within {
+    box-shadow: hsla(255, 75%, 16%, 0.28) 0px 0px 0px 1px;
+  }
+}
+
+.ss-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--unit) * 0.5) calc(var(--unit) * 1.5);
+  padding: var(--ss-gap) var(--ss-inset) var(--ss-gap) var(--ss-gap);
+  background: var(--color-4);
+  border-bottom: 1px solid var(--color-3);
+}
+
+.ss-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--unit) * 0.125);
+
+  /* A label starts where the email's own text starts. */
+  & button {
+    padding: calc(var(--unit) * 0.45) calc(var(--ss-inset) - var(--ss-gap));
+    border-radius: max(2px, calc(var(--radius) - var(--ss-gap)));
+    corner-shape: squircle;
+    color: var(--color-1);
+    transition:
+      color var(--transition),
+      background var(--transition),
+      box-shadow var(--transition);
+  }
+
+  & button:hover {
+    color: var(--color-0);
+  }
+
+  & button[aria-pressed="true"] {
+    color: var(--color-0);
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+}
+
+.ss-switches {
+  display: flex;
+  gap: calc(var(--unit) * 1.25);
+  /* Wrapped under the samples, the switches start where the samples' labels do. */
+  padding-left: calc(var(--ss-inset) - var(--ss-gap));
+}
+
+.ss-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0;
+  border-radius: var(--radius);
+  color: var(--color-1);
+}
+
+.ss-switch_track {
+  position: relative;
+  width: 1.9em;
+  height: 1.1em;
+  border-radius: 1em;
+  background: var(--color-3);
+  transition: background var(--transition);
+
+  &:after {
+    content: "";
+    position: absolute;
+    top: 0.15em;
+    left: 0.15em;
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: transform 300ms var(--spring-easing-bounce);
+  }
+}
+
+.ss-switch[aria-checked="true"] {
+  color: var(--color-0);
+
+  & .ss-switch_track {
+    background: var(--color-0);
+  }
+
+  & .ss-switch_track:after {
+    transform: translateX(0.8em);
+  }
+}
+
+.ss-message {
+  font-family: var(--ss-font);
+  color: var(--color-0);
+
+  /* The fields show their focus on the whole email. */
+  & :focus-visible {
+    outline: none;
+  }
+
+  & input,
+  & textarea {
+    font: inherit;
+    font-feature-settings: inherit;
+    color: inherit;
+    background: none;
+  }
+
+  & textarea {
+    display: block;
+    width: 100%;
+    min-height: calc(var(--unit) * 13);
+    padding: var(--ss-inset);
+    font-size: calc(var(--unit) * 1.125);
+    line-height: 1.6;
+    resize: vertical;
+    field-sizing: content;
+  }
+}
+
+/* Where a text box cannot grow with its text, it starts tall enough for the samples. */
+@supports not (field-sizing: content) {
+  .ss-message textarea {
+    min-height: calc(var(--unit) * 22);
+  }
+}
+
+.ss-message_row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--unit);
+  padding: calc(var(--unit) * 0.7) var(--ss-inset);
+  border-bottom: 1px solid var(--color-3);
+
+  & > :last-child {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.ss-message_label {
+  flex: none;
+  width: calc(var(--unit) * 3.5);
+  font-family: var(--sans-serif);
+  font-feature-settings: normal;
+  color: var(--color-2);
+}
+
+.ss-status {
+  padding: var(--ss-inset);
+  background: var(--color-4);
+  border-top: 1px solid var(--color-3);
+}
+
+/* A rule with a tick at every half cutoff, from two cutoffs narrower to four wider. */
+.ss-gauge {
+  position: relative;
+  height: calc(var(--unit) * 2.4);
+  font-size: calc(var(--unit) * 0.6875);
+  line-height: 1;
+  color: var(--color-2);
+  font-variant-numeric: tabular-nums;
+  background:
+    linear-gradient(var(--color-3), var(--color-3)) 0 calc(var(--unit) * 0.9) /
+      100% 1px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--color-3) 0 1px,
+        transparent 1px calc(100% / 12)
+      )
+      0 calc(var(--unit) * 0.5) / calc(100% + 1px) calc(var(--unit) * 0.4)
+      no-repeat;
+}
+
+.ss-gauge_end {
+  position: absolute;
+  bottom: 0;
+}
+
+.ss-gauge_wider {
+  right: 0;
+}
+
+.ss-gauge_mark {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+
+  &:before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--unit) * 1.1);
+    width: 1px;
+    height: calc(var(--unit) * 0.8);
+    background: var(--color-1);
+  }
+}
+
+.ss-gauge_cutoff {
+  color: var(--ss-red-text);
+
+  &:before {
+    background: var(--ss-red);
+  }
+}
+
+/* Past the cutoff the rule itself turns red. */
+.ss-gauge_zone {
+  position: absolute;
+  right: 0;
+  top: calc(var(--unit) * 0.9);
+  height: 1px;
+  background: var(--ss-red);
+}
+
+.ss-gauge_needle {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: calc(var(--unit) * 1.3);
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--color-0);
+  transition:
+    left 600ms var(--spring-easing-smooth),
+    background var(--transition);
+}
+
+.ss-gauge[data-state="spam"] .ss-gauge_needle {
+  background: var(--ss-red);
+}
+
+.ss-verdict {
+  margin-top: var(--unit);
+  line-height: 1.5;
+}
+
+.ss-verdict_label {
+  &:before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.5em;
+    border-radius: 50%;
+    background: var(--color-3);
+    vertical-align: 0.08em;
+  }
+
+  &[data-state="spam"] {
+    color: var(--ss-red-text);
+  }
+
+  &[data-state="spam"]:before {
+    background: var(--ss-red);
+  }
+
+  &[data-state="clear"]:before {
+    background: #30a46c;
+  }
+}
+
+/**
+ * Sections: a title in the first column, the text in the other two, as on the home page.
+ */
+.ss-section {
+  grid-column: 1 / 4;
+  position: relative;
+  padding: calc(var(--unit) * 3) 0;
+  background: var(--ss-dash);
+}
+
+.ss-title {
+  margin-bottom: calc(var(--unit) * 1.5);
+}
+
+.ss-content {
+  line-height: 1.6;
+
+  & > p,
+  & > ul {
+    margin-bottom: var(--unit);
+  }
+
+  & > h3 {
+    margin-bottom: calc(var(--unit) * 0.25);
+  }
+
+  & > p + h3,
+  & > figure + h3 {
+    margin-top: calc(var(--unit) * 2.5);
+  }
+
+  & > :last-child {
+    margin-bottom: 0;
+  }
+
+  & p a {
+    color: var(--color-0);
+    text-decoration: underline;
+    text-decoration-color: var(--color-2);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--transition);
+
+    &:hover {
+      color: var(--color-brand);
+    }
+  }
+}
+
+.ss-figures {
+  font-variant-numeric: tabular-nums;
+}
+
+/**
+ * Plates: the same sentence set twice, so only one thing differs.
+ */
+.ss-plate {
+  margin: calc(var(--unit) * 1.5) 0 calc(var(--unit) * 0.5);
+
+  & figcaption {
+    padding-top: calc(var(--unit) * 0.75);
+    background: var(--ss-dash);
+    line-height: 1.5;
+  }
+}
+
+.ss-plate_lines {
+  /* What stands between a line and the same line below it: here its label, with a gap on each side. */
+  --ss-between: calc(var(--unit) * 1.4);
+
+  display: grid;
+  align-items: baseline;
+  row-gap: calc(var(--unit) * 0.15);
+  padding: var(--unit) 0;
+  background: var(--ss-dash);
+  overflow: hidden;
+
+  & p {
+    font-family: var(--ss-font);
+    font-size: min(1.5rem, 4.4vw);
+    line-height: 1.5;
+    color: var(--color-0);
+    white-space: nowrap;
+  }
+}
+
+.ss-plate_label {
+  font-size: calc(var(--unit) * 0.6875);
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-2);
+}
+
+/* Spam Sans with its underlines switched off is Inter, letter for letter. */
+.ss-plate_lines .ss-plate_plain {
+  font-feature-settings:
+    "calt" 0,
+    "rclt" 0;
+  color: var(--color-2);
+}
+
+.ss-plate_widths {
+  & p {
+    font-size: min(1.25rem, 3.7vw);
+  }
+
+  & p > span {
+    position: relative;
+    display: inline-block;
+  }
+
+  & p:not(.ss-plate_on) {
+    color: var(--color-2);
+  }
+
+  /* Where the line ended with the feature off, drawn down through the line below. */
+  & p:not(.ss-plate_on) > span:after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 0.2em;
+    height: calc(2.6em + var(--ss-between));
+    border-left: 1px dashed var(--color-2);
+  }
+
+  & .ss-plate_on {
+    font-feature-settings: "SPAM" 1;
+  }
+
+  & .ss-plate_on > span:after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 0.2em;
+    bottom: 0.2em;
+    border-left: 1px solid var(--ss-red);
+  }
+}
+
+/**
+ * The collections
+ */
+.ss-ledger {
+  margin-top: calc(var(--unit) * 1.5);
+
+  & li {
+    display: grid;
+    gap: calc(var(--unit) * 0.5) var(--unit);
+    padding: calc(var(--unit) * 0.9) 0;
+    border-top: 1px solid var(--color-3);
+    line-height: 1.5;
+  }
+
+  & .text-small {
+    margin-top: calc(var(--unit) * 0.25);
+  }
+}
+
+/**
+ * The results
+ */
+.ss-table {
+  width: 100%;
+  margin: calc(var(--unit) * 1.5) 0;
+  border-collapse: collapse;
+  line-height: 1.4;
+
+  & th,
+  & td {
+    padding: calc(var(--unit) * 0.6) 0 calc(var(--unit) * 0.6) var(--unit);
+    font-weight: 400;
+    text-align: right;
+    vertical-align: baseline;
+    border-top: 1px solid var(--color-3);
+  }
+
+  & th:first-child {
+    padding-left: 0;
+    text-align: left;
+  }
+
+  & td {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & thead th {
+    font-size: var(--text-size-small);
+    color: var(--color-2);
+    border-top: 0;
+    vertical-align: bottom;
+  }
+
+  /* The line that names each group of rows. */
+  & tbody tr:first-child th {
+    padding-top: calc(var(--unit) * 1.5);
+    border-top: 0;
+  }
+
+  & tbody:first-of-type tr:first-child th {
+    padding-top: calc(var(--unit) * 0.6);
+    border-top: 1px solid var(--color-3);
+  }
+}
+
+/**
+ * The phrases, in the font, so each shows its own underline
+ */
+.ss-phrases {
+  grid-column: 1 / 4;
+  font-family: var(--ss-font);
+  font-size: calc(var(--unit) * 1.0625);
+  line-height: 1.5;
+  color: var(--color-0);
+  column-gap: var(--unit);
+
+  & li {
+    padding: calc(var(--unit) * 0.45) 0;
+    border-top: 1px solid var(--color-3);
+    white-space: nowrap;
+    break-inside: avoid;
+  }
+}
+
+.ss-list li {
+  position: relative;
+  padding-left: 1em;
+  margin-bottom: calc(var(--unit) * 0.5);
+
+  &:before {
+    content: "-";
+    position: absolute;
+    left: 0.1em;
+    top: 0;
+  }
+}
+
+/**
+ * Downloads and the snippet
+ */
+.ss-downloads {
+  margin: calc(var(--unit) * 1.5) 0;
+
+  & li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--unit);
+    padding: calc(var(--unit) * 0.6) 0;
+    border-top: 1px solid var(--color-3);
+  }
+
+  & .text-highlight {
+    font-size: var(--text-size-base);
+  }
+}
+
+.ss-code {
+  padding: var(--unit) calc(var(--unit) * 1.25);
+  font-family: var(--ss-mono);
+  font-size: calc(var(--unit) * 0.8125);
+  line-height: 1.6;
+  color: var(--color-0);
+  background: var(--color-4);
+  border-radius: var(--radius);
+  corner-shape: squircle;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+  tab-size: 2;
+
+  & code {
+    padding: 0;
+    font-size: inherit;
+    background: none;
+  }
+}
+
+.ss-features li {
+  justify-content: flex-start;
+
+  & > :first-child {
+    flex: none;
+    width: calc(var(--unit) * 5.5);
+  }
+
+  & > :last-child {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+}
+
+@media screen and (min-width: 600px) {
+  .ss-guide i {
+    display: block;
+  }
+
+  .ss-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ss-message textarea {
+    font-size: calc(var(--unit) * 1.25);
+  }
+
+  .ss-ledger li {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  /* With room for it, each label stands beside its line. */
+  .ss-plate_lines {
+    --ss-between: calc(var(--unit) * 0.25);
+
+    grid-template-columns: calc(var(--unit) * 5.5) 1fr;
+    row-gap: var(--ss-between);
+  }
+
+  .ss-phrases {
+    columns: 2;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  .ss {
+    padding-top: calc(var(--unit) * 4);
+  }
+
+  .ss-try {
+    margin: calc(var(--unit) * 4) 0 calc(var(--unit) * 5);
+  }
+
+  .ss-section {
+    padding: calc(var(--unit) * 5) 0;
+  }
+
+  .ss-title {
+    position: sticky;
+    top: calc(var(--unit) * 2);
+    margin: calc(var(--unit) * -0.5) 0 0;
+  }
+
+  .ss-content {
+    grid-column: 2 / 4;
+  }
+
+  .ss-phrases {
+    columns: 3;
+    margin-top: calc(var(--unit) * 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-gauge_needle,
+  .ss-switch_track:after {
+    transition: none;
+  }
+}
