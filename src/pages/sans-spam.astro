@@ -547,8 +547,9 @@ const usage = `<style>
             The table shows the share of emails the font flags, among emails it
             didn’t learn from. It is wrong about the spam it doesn’t flag, and
             about the legitimate email it does. An email with exactly the same
-            text as one it learned from is left out. Near copies are not, which
-            lifts the Enron spam row’s excerpt share by up to a point. For the
+            text as one it learned from is left out. Near copies are not.
+            Refitting without them took at most 2.3 points off the Enron and
+            SpamAssassin spam rows, and nothing off the legitimate ones. For the
             last column the font gets only an excerpt of each email: a stretch
             of 200 to 1,000 characters, cut at random, or the whole email when
             it is shorter, as {uncut("untroubled")}% of the spam trap emails
