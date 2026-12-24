@@ -1,12 +1,14 @@
 import satori from "satori";
 import sharp from "sharp";
 import type { APIRoute } from "astro";
-import { getCollection } from "astro:content";
 const blog = import.meta.glob("../blog/*.md");
+
+export const prerender = true;
 
 export async function getStaticPaths() {
   const values = Object.values(blog);
-  const params = [];
+  // /ui is not a post, but its og:image address has the same shape.
+  const params = [{ params: { slug: "ui" }, props: { title: "UI garden" } }];
 
   for (let item of values) {
     const { frontmatter, url } = await item();
@@ -20,7 +22,8 @@ export async function getStaticPaths() {
   return params;
 }
 
-export const get: APIRoute = async function get({ params, request, props }) {
+export const GET: APIRoute = async function GET({ params, request, props }) {
+  // shortcut: the build downloads both fonts, so it fails while fonts.cdnfonts.com is down, keep copies in the repo if that happens.
   const interData = await fetch(
     "https://fonts.cdnfonts.com/s/19795/Inter-Regular.woff",
   );
