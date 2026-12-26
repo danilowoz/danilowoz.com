@@ -6,8 +6,8 @@ import List from "../components/List.astro";
 import MainHead from "../components/MainHead.astro";
 import Section from "../components/Section.astro";
 
-const blogsMd = await Astro.glob("./blog/*.md");
-const contentMd = await Astro.glob("../content/*.md");
+const blogsMd = Object.values(import.meta.glob("./blog/*.md", { eager: true }));
+const contentMd = Object.values(import.meta.glob("../content/*.md", { eager: true }));
 
 const content = [...blogsMd, ...contentMd]
 	.sort((a, b) => {

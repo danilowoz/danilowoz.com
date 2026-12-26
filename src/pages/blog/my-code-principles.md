@@ -31,7 +31,7 @@ If I look at the bigger picture holistically, I can understand the key points to
 
 > “Fall in love with the problem, not with the solution.”
 >
-> <cite>-- Marty Cagan</cite>
+> <cite>— Marty Cagan</cite>
 
 ## Development experience
 

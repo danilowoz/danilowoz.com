@@ -2,6 +2,9 @@
 	"name": "@example/blog-multiple-authors",
 	"version": "0.0.1",
 	"private": true,
+	"engines": {
+		"node": "24.x"
+	},
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
@@ -10,20 +13,20 @@
 		"format": "pnpm prettier -w ."
 	},
 	"devDependencies": {
-		"prettier": "^3.4.2",
-		"prettier-plugin-astro": "^0.14.1",
-		"sass": "^1.45.0"
+		"prettier": "^3.10.3",
+		"prettier-plugin-astro": "^1.1.2",
+		"sass": "^1.109.0"
 	},
 	"dependencies": {
-		"@astrojs/react": "^4.2.7",
-		"@astrojs/vercel": "^8.2.11",
-		"@codesandbox/sandpack-react": "^2.13.5",
-		"astro": "^5.7.10",
-		"astro-robots-txt": "^0.3.8",
-		"react": "^18.2.0",
-		"react-dom": "^18.2.0",
-		"satori": "^0.10.1",
-		"sharp": "^0.32.1"
+		"@astrojs/react": "^7.1.11",
+		"@astrojs/vercel": "^12.0.3",
+		"@codesandbox/sandpack-react": "^2.20.0",
+		"astro": "^7.5.3",
+		"astro-robots-txt": "^1.0.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"satori": "^0.67.1",
+		"sharp": "^0.35.6"
 	},
 	"pnpm": {
 		"onlyBuiltDependencies": [

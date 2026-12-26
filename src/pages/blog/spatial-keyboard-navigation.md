@@ -53,7 +53,7 @@ import { Provider } from "spatial-keyboard-navigation";
 const App = ({ children }) => <Provider>{children}</Provider>;
 ```
 
-<div className="table-wrap">
+<div class="table-wrap">
 
 | Prop name       | Description                                                    | Type      | Default value   |
 | --------------- | -------------------------------------------------------------- | --------- | --------------- |
