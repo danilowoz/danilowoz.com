@@ -9,7 +9,7 @@
 
 	--color-0: hsl(var(--hue), var(--saturation), 13%);
 	--color-1: hsl(var(--hue), var(--saturation), 39%);
-	--color-2: hsl(var(--hue), var(--saturation), 51%);
+	--color-2: hsl(var(--hue), var(--saturation), 46%);
 	--color-3: hsl(var(--hue), var(--saturation), 91%); /* Border */
 	--color-4: hsl(var(--hue), var(--saturation), 98%); /* Low background */
 	--color-brand: hsl(var(--hue), 100%, 47%);
@@ -17,12 +17,11 @@
 	--shadow: hsla(255, 75%, 16%, 0.1) 0px 0px 0px 1px;
 
 	/* Types */
-	--text-size-large: calc(var(--unit) * 1.4);
+	--text-size-large: calc(var(--unit) * 1.5);
 	--text-size-base: var(--unit);
 	--text-size-small: calc(var(--unit) * 0.8);
 
 	/* Font-family */
-	--serif: "Nokora", serif;
 	--sans-serif: "Inter", sans-serif;
 
 	/* Misc */
@@ -73,7 +72,6 @@
 @media screen and (min-width: 800px) {
 	:root {
 		--body-gap: calc(var(--unit) * 8);
-		--text-size-large: calc(var(--unit) * 2);
 	}
 }
 

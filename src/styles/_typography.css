@@ -18,8 +18,8 @@ body {
   background: none;
   cursor: pointer;
 
-  font-size: var(--text-size-small);
-  line-height: 1.43;
+  font-size: var(--text-size-base);
+  line-height: 1.5;
   font-weight: 400;
 
   color: var(--color-brand);
@@ -39,11 +39,11 @@ body {
 }
 
 .text-large {
-  font-family: var(--serif);
   font-weight: 400;
   font-size: var(--text-size-large);
 
   line-height: 1.4;
+  letter-spacing: -0.02em;
 
   position: relative;
   text-wrap: balance;

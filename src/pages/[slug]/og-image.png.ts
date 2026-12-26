@@ -23,15 +23,11 @@ export async function getStaticPaths() {
 }
 
 export const GET: APIRoute = async function GET({ params, request, props }) {
-  // shortcut: the build downloads both fonts, so it fails while fonts.cdnfonts.com is down, keep copies in the repo if that happens.
+  // shortcut: the build downloads the font, so it fails while fonts.cdnfonts.com is down, keep a copy in the repo if that happens.
   const interData = await fetch(
     "https://fonts.cdnfonts.com/s/19795/Inter-Regular.woff",
   );
-  const merriData = await fetch(
-    "https://fonts.cdnfonts.com/s/12231/Merriweather-Regular.woff",
-  );
   const inter = await interData.arrayBuffer();
-  const merri = await merriData.arrayBuffer();
 
   const svg = await satori(
     {
@@ -52,7 +48,6 @@ export const GET: APIRoute = async function GET({ params, request, props }) {
               style: {
                 fontSize: 64,
                 width: "100%",
-                fontFamily: "Merriweather",
               },
               children: props.title,
             },
@@ -103,12 +98,6 @@ export const GET: APIRoute = async function GET({ params, request, props }) {
         {
           name: "Inter",
           data: inter,
-          weight: 400,
-          style: "normal",
-        },
-        {
-          name: "Merriweather",
-          data: merri,
           weight: 400,
           style: "normal",
         },

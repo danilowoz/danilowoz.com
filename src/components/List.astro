@@ -41,7 +41,7 @@ const formatDate = (string) => {
                   {external ? new URL(href).host : href}
                 </p>
               ) : (
-                <p class="color-2 text-small">
+                <p class="list-date color-2">
                   {formatDate(item.frontmatter.date)}
                 </p>
               )}
@@ -89,7 +89,7 @@ const formatDate = (string) => {
       margin-bottom: calc(var(--unit) * 0.25);
     }
 
-    .text-small,
+    .list-date,
     .text-highlight {
       margin-top: calc(var(--unit) * 0.75);
     }

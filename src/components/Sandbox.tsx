@@ -40,7 +40,7 @@ export const Sandbox: React.FC<{
 
 				<button
 					onClick={() => setShowDetails((prev) => !prev)}
-					className="sandbox-details__cta text-highlight text-small"
+					className="sandbox-details__cta text-highlight"
 					data-open={showDetails}
 				>
 					<span>{showDetails ? "Hide code" : "Show code"}</span>

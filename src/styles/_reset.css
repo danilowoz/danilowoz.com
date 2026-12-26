@@ -15,9 +15,7 @@ body {
 }
 
 strong {
-  font-weight: normal;
-  background-color: rgba(255, 225, 0, 0.3);
-  color: inherit;
+  font-weight: 500;
 }
 
 th {
