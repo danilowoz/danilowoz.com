@@ -1,6 +1,5 @@
 ---
 import About from "../components/About.astro";
-import Cards from "../components/Cards.astro";
 import Footer from "../components/Footer.astro";
 import Hero from "../components/Hero.astro";
 import List from "../components/List.astro";
@@ -80,8 +79,8 @@ const inspiration = [
         <List data={articles} />
       </Section>
 
-<Section title="Projects">
-        <Cards data={projects} />
+      <Section title="Projects">
+        <List data={projects} variant="projects" />
       </Section>
 
       <Section title="Inspirations">

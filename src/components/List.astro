@@ -1,5 +1,5 @@
 ---
-const { data } = Astro.props;
+const { data, variant = "horizontal" } = Astro.props;
 
 const formatDate = (string) => {
   const date = new Date(string);
@@ -12,18 +12,39 @@ const formatDate = (string) => {
 };
 ---
 
-<ul class={`list list__horizontal`}>
+<ul class={`list list__${variant}`}>
   {
     data?.map((item) => {
+      const href = item.frontmatter.link ?? item.url;
+      const external = /^https/.test(href);
+
       return (
         <li class="list-item">
-          <a href={item.frontmatter.link ?? item.url}>
+          <a
+            href={href}
+            {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+          >
             <article class="list-article">
-              <h1 class="text-medium">{item.frontmatter.title}</h1>
+              <h1 class="text-medium">
+                {item.frontmatter.icon && (
+                  <span
+                    class="list-icon"
+                    style={`--icon: url(${item.frontmatter.icon})`}
+                    aria-hidden="true"
+                  />
+                )}
+                {item.frontmatter.title}
+              </h1>
               <p class="color-1">{item.frontmatter.tagline}</p>
-              <p class="color-2 text-small">
-                {formatDate(item.frontmatter.date)}
-              </p>
+              {external || variant === "projects" ? (
+                <p class="text-highlight">
+                  {external ? new URL(href).host : href}
+                </p>
+              ) : (
+                <p class="color-2 text-small">
+                  {formatDate(item.frontmatter.date)}
+                </p>
+              )}
             </article>
           </a>
         </li>
@@ -68,17 +89,32 @@ const formatDate = (string) => {
       margin-bottom: calc(var(--unit) * 0.25);
     }
 
-    .text-small {
+    .text-small,
+    .text-highlight {
       margin-top: calc(var(--unit) * 0.75);
     }
+  }
+
+  .list-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: calc(var(--unit) * 0.5);
+    vertical-align: -2px;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  .list a:hover .text-highlight {
+    color: var(--color-brand);
   }
 
   /**
    * Hover
    */
   @media screen and (min-width: 1000px) {
-    .list-item {
-      &:hover ~ &:last-child:before,
+    .list__horizontal .list-item {
+      &:hover ~ .list-item:last-child:before,
       &:hover:last-child:before {
         opacity: 1;
         transform: scale(1);
@@ -102,52 +138,101 @@ const formatDate = (string) => {
 
         pointer-events: none;
 
-        transition-property: transform, opacity, top;
-        transition-duration: 0.5s, 0.3s, var(--move-duration);
+        transition-property: transform, opacity, top, height;
+        transition-duration: 0.5s, 0.3s, var(--move-duration),
+          var(--move-duration);
         transition-timing-function: var(--spring-easing-bounce), ease-out,
-          var(--spring-easing-smooth);
+          var(--spring-easing-smooth), var(--spring-easing-smooth);
 
         box-shadow: var(--shadow);
       }
     }
 
     .list__horizontal {
-      --height: calc(var(--unit) * 8.7);
-      --y: 0;
+      --y: 0px;
+      --h: 0px;
 
-      .list-item {
-        &:first-child:hover ~ .list-item:last-child:before {
-          /**
-           * For some reason, this value needs to be different than initial value
-           * in order to trick a new animation stack with the new --move-duration value
-           */
-          --y: 0.1px;
-        }
+      .list-item:last-child:before {
+        left: calc(var(--unit) * -1);
+        right: calc(var(--unit) * -1);
+        top: var(--y);
+        margin-top: calc(var(--unit) * -1);
+        height: calc(var(--h) + var(--unit) * 2);
+      }
+    }
+  }
 
-        &:last-child:before {
-          left: calc(var(--unit) * -1);
-          right: calc(var(--unit) * -1);
-          top: var(--y);
+  .list__projects a .text-highlight {
+    --selection: hsla(var(--hue), 100%, 47%, 0.16);
+    --sweep: 0.15s ease-out;
 
-          margin: calc(var(--unit) * -1) 0;
-          height: var(--height);
-        }
+    position: relative;
+    align-self: flex-start;
+    background: linear-gradient(var(--selection), var(--selection)) no-repeat 0
+      0 / 0% 100%;
+    transition: background-size var(--sweep);
 
-        @for $i from 2 through 6 {
-          &:nth-child(#{$i}):hover ~ .list-item:last-child:before {
-            // times of card's height + times of card's padding - padding;
-            --y: calc(
-              (var(--height) * (#{$i} - 1)) +
-                (var(--unit) * 2 * (#{$i} - 1)) -
-                (var(--unit) * 2 * (#{$i} - 1))
-            );
-          }
-        }
+    &:hover {
+      opacity: 1;
+    }
 
-        &:last-child:hover:before {
-          top: calc(100% - var(--height) + var(--unit) * 2);
+    &:after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: var(--color-brand);
+      opacity: 0;
+      transition: left var(--sweep);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      &:after {
+        transition: none;
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .list__projects a:is(:hover, :focus-visible) .text-highlight {
+      --sweep: 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+
+      background-size: 100% 100%;
+
+      &:after {
+        left: 100%;
+        opacity: 1;
+        animation: caret 1s step-end 0.35s infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
         }
       }
     }
   }
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
 </style>
+
+<script>
+  for (const list of document.querySelectorAll<HTMLElement>(".list__horizontal")) {
+    list.addEventListener("pointerover", (event) => {
+      const item = (event.target as HTMLElement).closest<HTMLElement>(".list-item");
+      const article = item?.querySelector<HTMLElement>(".list-article");
+      if (!item || !article) return;
+
+      const contentHeight =
+        article.offsetHeight - parseFloat(getComputedStyle(article).paddingBottom);
+
+      list.style.setProperty("--y", `${item.offsetTop}px`);
+      list.style.setProperty("--h", `${contentHeight}px`);
+    });
+  }
+</script>

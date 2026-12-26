@@ -1,6 +1,7 @@
 ---
 layout: ../../layout/post.astro
 type: project
+icon: /favicon.ico
 title: Spatial keyboard navigation
 tagline: A visual hierarchy approach to navigate through selectable elements on a page.
 date: 2021-10-10T15:06:01.607Z
