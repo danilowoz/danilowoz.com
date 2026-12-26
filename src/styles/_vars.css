@@ -22,6 +22,7 @@
 	--text-size-small: calc(var(--unit) * 0.8);
 
 	/* Font-family */
+	--title: "Nokora", sans-serif;
 	--sans-serif: "Inter", sans-serif;
 
 	/* Misc */
@@ -72,6 +73,7 @@
 @media screen and (min-width: 800px) {
 	:root {
 		--body-gap: calc(var(--unit) * 8);
+		--text-size-large: calc(var(--unit) * 2);
 	}
 }
 

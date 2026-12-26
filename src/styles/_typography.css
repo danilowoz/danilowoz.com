@@ -39,11 +39,11 @@ body {
 }
 
 .text-large {
+  font-family: var(--title);
   font-weight: 400;
   font-size: var(--text-size-large);
 
   line-height: 1.4;
-  letter-spacing: -0.02em;
 
   position: relative;
   text-wrap: balance;

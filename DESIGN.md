@@ -1,15 +1,16 @@
 # Typography
 
-One typeface, two sizes, two weights. Before adding a variation, try spacing or color first.
+Two typefaces, two sizes, two weights. Before adding a variation, try spacing or color first.
 
 | | Value | Used for |
 | --- | --- | --- |
-| Typeface | Inter | Everything, including the share images |
-| Title | 1.5rem, weight 400, line height 1.4, tracking -0.02em | The hero, section titles, page titles |
+| Title typeface | Nokora | Titles only |
+| Text typeface | Inter | Everything else, including the share images |
+| Title | 2rem (1.5rem on phones), weight 400, line height 1.4 | The hero, section titles, page titles |
 | Text | 1rem, line height 1.5 to 1.6 | Everything else, including dates, links, captions, sidenotes and quotes |
 | Weights | 400 and 500 | 500 is for item titles, headings inside a post, and emphasis |
 
-Sizes are the same on phones and desktop.
+Text is the same size on phones and desktop. Only titles shrink.
 
 ## Hierarchy without size
 
