@@ -47,7 +47,9 @@ export const GET: APIRoute = async function GET({ params, request, props }) {
             props: {
               style: {
                 fontSize: 64,
-                width: "100%",
+                // The 1200px image minus the 4em left padding: any wider and a long title is cut off.
+                width: 1072,
+                textWrap: "balance",
               },
               children: props.title,
             },
