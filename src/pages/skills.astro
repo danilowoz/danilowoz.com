@@ -1,0 +1,79 @@
+---
+import Footer from "../components/Footer.astro";
+import MainHead from "../components/MainHead.astro";
+import Section from "../components/Section.astro";
+import { groups, mostUsed } from "../data/skills";
+---
+
+<html lang="en">
+  <head>
+    <MainHead title="Skills" />
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+
+  <body>
+    <main class="container grid">
+      <Section title="Skills">
+        <p class="color-1 intro">
+          Agent skills I use with Claude and friends, mostly my own. Most used first.
+        </p>
+        <ol class="skills">
+          {mostUsed.map((s) => (
+            <li>
+              <h3 class="text-medium">{s.name}</h3>
+              <p class="color-1">{s.description}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {
+        groups.map((g) => (
+          <Section title={g.title}>
+            <ul class="skills">
+              {g.skills.map((s) => (
+                <li>
+                  <h3 class="text-medium">{s.name}</h3>
+                  <p class="color-1">{s.description}</p>
+                  {s.by && (
+                    <p class="color-2 text-small">
+                      By <a href={s.by.url}>{s.by.name}</a>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ))
+      }
+
+      <Footer />
+    </main>
+    <style lang="scss">
+      .grid {
+        position: relative;
+        z-index: 1;
+        padding-top: calc(var(--unit) * 1);
+        padding-bottom: calc(var(--unit) * 1);
+      }
+
+      @media screen and (min-width: 800px) {
+        .grid {
+          padding-top: calc(var(--unit) * 8);
+        }
+      }
+
+      .intro {
+        margin-bottom: calc(var(--unit) * 2);
+      }
+
+      .skills li {
+        line-height: 1.5;
+      }
+
+      .skills li:not(:last-child) {
+        padding-bottom: calc(var(--unit) * 1.5);
+      }
+    </style>
+  </body>
+</html>
