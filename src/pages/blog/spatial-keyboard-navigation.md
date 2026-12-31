@@ -3,7 +3,7 @@ layout: ../../layout/post.astro
 type: project
 icon: /favicon.ico
 title: Spatial keyboard navigation
-tagline: A visual hierarchy approach to navigate through selectable elements on a page.
+tagline: Arrow keys that follow the layout.
 date: 2021-10-10T15:06:01.607Z
 timeToRead: 2 min read
 cover: /images/spatial/cover.png

@@ -3,7 +3,7 @@ layout: ../../layout/post.astro
 type: project
 icon: /favicon.ico
 title: A React code editor
-tagline: What a code editor for beginner developers focused on ReactJS might look like.
+tagline: A concept for people learning React.
 date: 2021-04-16T15:06:01.607Z
 timeToRead: 2 min read
 cover: /images/code-editor/cover.png

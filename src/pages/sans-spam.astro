@@ -373,8 +373,7 @@ const usage = `<style>
               <p>Contact us today to see if you qualify.</p>
             </div>
             <figcaption class="text-small color-2">
-              The same sentence in Inter, then in Sans Spam. The font draws the
-              underlines by itself.
+              The same sentence in Inter, then in Sans Spam.
             </figcaption>
           </figure>
 
@@ -415,14 +414,17 @@ const usage = `<style>
             </figcaption>
           </figure>
           <p>
-            The page sets a hidden copy of the text in one line and measures
-            that line twice, with the feature off and with it on. The score is
-            how much longer the line gets, in font units, each 1/2,048 of the
-            font size. In that copy the underlines are off, every digit is a 0,
-            and a link, an emoji or a country’s name is one symbol. Above
-            {number.format(model.cutoff)} the text is flagged: {
+            To read the score, the page sets a hidden copy of the text in one
+            line and measures it twice, with the feature off and with it on. The
+            score is how much longer the line gets, in font units, each 1/2,048
+            of the font size. The hidden copy has no underlines, every digit in
+            it is a 0, and a link, an emoji or a country’s name is one symbol.
+          </p>
+          <p>
+            A text that scores above {number.format(model.cutoff)} is flagged. Of
+            the marketing email kept apart to set that cutoff, {
               percent.format(model.target).replace(".0", "")
-            } of the marketing email kept apart to set the cutoff scores higher.
+            } scores higher.
           </p>
           <p>
             The bits are {number.format(model.runs)} runs of one to five characters,
@@ -437,15 +439,20 @@ const usage = `<style>
                 number.format(learned)
               } emails</strong
             >, and the score was then checked on {number.format(tested)} other emails
-            and passages. None of it comes from a list of “spam trigger words”. Each
-            spam collection is compared only with legitimate email of its own era:
-            Enron spam with Enron business email, SpamAssassin spam with its mailing
-            lists, and the 2019–2024 spam trap with the 2018 marketing email. Compared
-            all at once, the font would mostly learn how old an email is. Inside
-            a pair the years still differ a little, so some of that remains. A run
-            is considered only when it is clearly more common in spam, or clearly
-            more common in legitimate email, in at least two of the three pairs,
-            and never the other way round in the third. {
+            and passages. None of it comes from a list of “spam trigger words”.
+          </p>
+          <p>
+            Each spam collection is compared only with legitimate email of its
+            own era: Enron spam with Enron business email, SpamAssassin spam with
+            its mailing lists, and the 2019–2024 spam trap with the 2018
+            marketing email. Compared all at once, the font would mostly learn
+            how old an email is. Inside a pair the years still differ a little,
+            so some of that remains.
+          </p>
+          <p>
+            A run is considered only when it is clearly more common in spam, or
+            clearly more common in legitimate email, in at least two of the three
+            pairs, and never the other way round in the third. {
               number.format(model.runs_tested)
             } runs pass, and the fit keeps {number.format(model.runs)}.
           </p>
@@ -485,10 +492,8 @@ const usage = `<style>
         <div><h2 class="text-large ss-title">The data</h2></div>
         <div class="ss-content color-1">
           <p>
-            The font learned from {number.format(learned)} emails and was tested
-            on {number.format(tested)} emails and passages, all in English, from
-            nine collections. They are sampled so that no sender, year, party or
-            campaign dominates.
+            The emails and passages come from nine collections, all in English,
+            sampled so that no sender, year, party or campaign dominates.
             <strong>The font contains none of that text</strong>, only the
             weights and phrases learned from it.
           </p>
@@ -546,21 +551,24 @@ const usage = `<style>
           <p>
             The table shows the share of emails the font flags, among emails it
             didn’t learn from. It is wrong about the spam it doesn’t flag, and
-            about the legitimate email it does. An email with exactly the same
-            text as one it learned from is left out. Near copies are not.
-            Refitting without them took at most 2.3 points off the Enron and
-            SpamAssassin spam rows, and nothing off the legitimate ones. For the
-            last column the font gets only an excerpt of each email: a stretch
-            of 200 to 1,000 characters, cut at random, or the whole email when
-            it is shorter, as {uncut("untroubled")}% of the spam trap emails
+            about the legitimate email it does. <strong
+              >The method was tuned while looking at these numbers, so they
+              flatter the font.</strong
+            > By how much wasn’t measured.
+          </p>
+          <p>
+            For the last column the font gets only an excerpt of each email: a
+            stretch of 200 to 1,000 characters, cut at random, or the whole email
+            when it is shorter, as {uncut("untroubled")}% of the spam trap emails
             are. An excerpt the font can’t judge is left out, at most {
               percent.format(unjudged)
             } of a row.
-            <strong
-              >The method was tuned while looking at these numbers, so they
-              flatter the font.</strong
-            >
-            By how much wasn’t measured.
+          </p>
+          <p>
+            An email with exactly the same text as one the font learned from is
+            left out. Near copies are not. Refitting without them took at most
+            2.3 points off the Enron and SpamAssassin spam rows, and nothing off
+            the legitimate ones.
           </p>
           <table class="ss-table">
             <thead>

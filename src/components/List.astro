@@ -96,17 +96,30 @@ const formatDate = (string) => {
   }
 
   .list-icon {
-    display: inline-block;
+    flex-shrink: 0;
     width: 16px;
     height: 16px;
     margin-right: calc(var(--unit) * 0.5);
-    vertical-align: -2px;
     background: currentColor;
     mask: var(--icon) center / contain no-repeat;
   }
 
+  .text-medium:has(.list-icon) {
+    display: flex;
+    align-items: center;
+
+    & ~ p {
+      margin-left: calc(16px + var(--unit) * 0.5);
+    }
+  }
+
+  .list a .text-highlight {
+    transition: opacity var(--transition);
+  }
+
   .list a:hover .text-highlight {
     color: var(--color-brand);
+    opacity: 0.7;
   }
 
   /**
@@ -159,64 +172,6 @@ const formatDate = (string) => {
         margin-top: calc(var(--unit) * -1);
         height: calc(var(--h) + var(--unit) * 2);
       }
-    }
-  }
-
-  .list__projects a .text-highlight {
-    --selection: hsla(var(--hue), 100%, 47%, 0.16);
-    --sweep: 0.15s ease-out;
-
-    position: relative;
-    align-self: flex-start;
-    background: linear-gradient(var(--selection), var(--selection)) no-repeat 0
-      0 / 0% 100%;
-    transition: background-size var(--sweep);
-
-    &:hover {
-      opacity: 1;
-    }
-
-    &:after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 2px;
-      background: var(--color-brand);
-      opacity: 0;
-      transition: left var(--sweep);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      &,
-      &:after {
-        transition: none;
-      }
-    }
-  }
-
-  @media (hover: hover) {
-    .list__projects a:is(:hover, :focus-visible) .text-highlight {
-      --sweep: 0.35s cubic-bezier(0.3, 0, 0.2, 1);
-
-      background-size: 100% 100%;
-
-      &:after {
-        left: 100%;
-        opacity: 1;
-        animation: caret 1s step-end 0.35s infinite;
-
-        @media (prefers-reduced-motion: reduce) {
-          animation: none;
-        }
-      }
-    }
-  }
-
-  @keyframes caret {
-    50% {
-      opacity: 0;
     }
   }
 </style>
